@@ -400,14 +400,7 @@ Through this tutorial-based project, I gained practical experience in:
 - Project Repository: [Coffee_shope](https://github.com/lokesh2004-g/Coffee_shope)
 
 ## 🙏 Acknowledgements
-
-This project was developed as a hands-on learning project by following Abdullah Tarek's AI-powered Coffee Shop Customer Service Chatbot tutorial and using the accompanying source code.
-
-The project provided practical exposure to LLMs, RAG, Multi-Agent Systems, recommendation engines, cloud deployment, and mobile application development.
-
-- [YouTube Tutorial](https://www.youtube.com/watch?v=KyQKTJhSIak)
-- [Original GitHub Repository](https://github.com/abdullahtarek/coffee_shop_customer_service_chatbot)
-
+ Abdullah Tarek's 
 ---
 
 ⭐ If you find this project useful, consider giving it a star!
