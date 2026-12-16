@@ -1,86 +1,415 @@
+# ☕ Coffee Shop Customer Service AI Chatbot
 
-# Coffee Shop Customer Service Chatbot 🚀☕️
+An AI-powered coffee shop customer service chatbot built using Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Multi-Agent Systems, and React Native.
 
-Welcome to the Coffee Shop Customer Service Chatbot project! This repository contains the code, resources, and instructions to build an AI-powered chatbot designed to enhance customer experiences in a coffee shop app. Leveraging the power of LLMs (Large Language models), Natural Language Processing (NLP), and RunPod's infrastructure, this chatbot can assist with taking orders, answering detailed menu queries, and providing personalized product recommendations—all within a React Native mobile app.
+The application provides intelligent customer support, conversational ordering, personalized product recommendations, and detailed menu information through an interactive mobile application.
 
-# 🎯 Project Overview
-The goal of this project is to create a smart, **agent-based chatbot** that can:
-* Handle real-time customer interactions with the chatbot including orders.
-* Answer questions about menu items, including ingredients and allergens through a **Retreival augmented Generation (RAG) system**.
-* Provide personalized product recommendations through a **market basket analysis recommendation engine**.
-* Guide customers through a seamless order process, ensuring accurate and structured order details.
-* Block irrelevant or harmful queries using a Guard Agent for safe and relevant interactions.
+## 🏷️ Technologies
 
-## 🔧 What You'll Learn
-Through this project, you will gain hands-on experience in:
-* Deploying your personal LLM with RunPod
-* Deploying an agent-based system with specialized agents like Order Taking, Details, and Guard agents.
-* Setting up a vector database for storing coffee shop menu and product information.
-* Implementing Retrieval-Augmented Generation (RAG) for detailed and accurate responses.
-* Training and deploying a recommendation engine.
-* Building a React Native app that integrates this powerful chatbot.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![LLM](https://img.shields.io/badge/LLM-Llama_3.1-blue?style=for-the-badge)
+![RAG](https://img.shields.io/badge/AI-RAG-purple?style=for-the-badge)
+![Pinecone](https://img.shields.io/badge/Vector_DB-Pinecone-green?style=for-the-badge)
+![RunPod](https://img.shields.io/badge/Cloud-RunPod-673AB7?style=for-the-badge)
+
+## 📌 Project Overview
+
+The Coffee Shop Customer Service AI Chatbot is designed to enhance the customer experience by integrating Artificial Intelligence into a modern coffee shop mobile application.
+
+The system uses specialized AI agents to understand customer intent, process orders, retrieve product information, and recommend complementary products.
+
+It combines conversational AI, machine learning, cloud deployment, and mobile application development into an end-to-end solution.
+
+## ✨ Key Features
+
+- AI-powered customer service chatbot.
+- Real-time conversational order management.
+- Intelligent menu and product information retrieval.
+- RAG-based question answering.
+- Personalized product recommendations.
+- Market Basket Analysis recommendation engine.
+- Multi-agent architecture for efficient query processing.
+- Guard Agent for filtering irrelevant and inappropriate queries.
+- Interactive React Native mobile application.
+- Firebase integration for product data management.
+- Cloud-based LLM and API deployment using RunPod.
+- Pinecone vector database integration.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Backend and AI agent development |
+| React Native | Mobile application development |
+| TypeScript | Frontend programming |
+| Expo | Mobile application framework |
+| Llama 3.1 8B Instruct | Large Language Model |
+| Prompt Engineering | Controlling AI responses |
+| RAG | Knowledge retrieval and generation |
+| Pinecone | Vector database |
+| Firebase | Product and application data |
+| RunPod | Cloud deployment |
+| Market Basket Analysis | Recommendation engine |
+| Jupyter Notebook | Data analysis and model development |
+| Git & GitHub | Version control |
 
 ## 🧠 Chatbot Agent Architecture
-![Coffee Shop Agent Architecture](./images/chatbot_agent_architecture.jpg)
 
-The chatbot in this project is designed using a modular agent-based architecture, where each agent is responsible for a specific task, ensuring a seamless and efficient interaction between the user and the coffee shop’s services. This architecture enables the chatbot to perform complex actions by delegating tasks to specialized agents, making the system highly flexible, scalable, and easy to extend.
+![Chatbot Architecture](./images/chatbot_agent_architecture.jpg)
 
-### 🤖 Key Agents in the System:
-1. **Guard Agent:**
-This agent acts as the first line of defense. It monitors all incoming user queries and ensures that only relevant and safe messages are processed by the other agents. It blocks inappropriate, harmful, or irrelevant queries, protecting the system and ensuring smooth conversations with users.
-2. **Order Taking Agent:**
-This agent is responsible for guiding customers through the order placement process. It uses chain-of-thought prompt engineering to simulate human-like reasoning, ensuring the order is accurately structured and all customer preferences are captured. It ensures that the chatbot gathers all necessary order details in a logical, step-by-step process, enhancing the reliability of the final order.
-3. **Details Agent (RAG System):**
-Powered by a Retrieval-Augmented Generation (RAG) system, the Details Agent answers specific customer questions about the coffee shop, including menu details, ingredients, allergens, and other frequently asked questions. It retrieves relevant data stored in the vector database and combines it with language generation capabilities to provide clear and precise responses.
-4. **Recommendation Agent:**
-This agent handles personalized product recommendations by working with the market basket recommendation engine. Triggered by the Order Taking Agent, it analyzes the user's current order or preferences and suggests complementary items. This agent aims to boost upselling opportunities or help users discover new products they might like.
-5. **Classification Agent:**
-This is the decision-making agent. It classifies incoming user queries and determines which agent is best suited to handle the task. By categorizing user intents, it ensures that queries are routed efficiently, whether the user is asking for recommendations, placing an order, or inquiring about specific menu details.
+The system follows a modular multi-agent architecture, where each specialized agent performs a specific task.
 
-### ⚙️ How the Agents Work Together
-The agents work collaboratively in a pipeline architecture to process user inputs:
+### 1. 🛡️ Guard Agent
 
-1. A customer query is received and first assessed by the Guard Agent.
-2. If valid, the Classification Agent determines the intent behind the user query (e.g., placing an order, asking about a product, or requesting a recommendation).
-3. The query is then forwarded to the appropriate agent:
-    * The Order Taking Agent handles order-related queries.
-        * Order Agent can forward the order to the recommendation agent to try and upsell the user near the end of their order.
-    * The Details Agent fetches specific menu information.
-    * The Recommendation Agent suggests complementary products.
+The Guard Agent acts as the first layer of protection.
 
+- Validates incoming customer queries.
+- Blocks irrelevant and inappropriate conversations.
+- Ensures interactions remain focused on coffee shop services.
 
-## 📱 React Native Coffee Shop App
-![Coffee Shop Agent Architecture](./images/mobile_app.png)
+### 2. 🔀 Classification Agent
 
-The React Native Coffee Shop App serves as the front-end interface for customers to interact with the AI-powered chatbot and explore the menu. Designed with a clean, intuitive user experience in mind, the app seamlessly integrates the chatbot for real-time customer service, enabling users to place orders, receive personalized product recommendations, and get detailed information about menu items.
+The Classification Agent identifies customer intent and routes requests to the appropriate agent.
 
-### Key Features:
-* **Landing Page:** A welcoming entry point to the coffee shop experience.
-* **Home Page:** Displays featured menu items and product categories.
-* **Item Details Page:** Provides detailed descriptions, including ingredients and allergens for each item.
-* **Cart Page:** Allows users to review and modify their order before checkout.
-* **Chatbot Interface:** Enables customers to interact directly with the AI chatbot for order assistance, recommendations, and queries.
+- Classifies user messages.
+- Identifies order-related queries.
+- Detects product information requests.
+- Routes customer requests efficiently.
 
-# 📂 Directory Structure
-```bash
-├── coffee_shop_customer_service_chatbot
-│   ├── coffee_shop_app_folder # Contains React Native app code   
-│   ├── python_code
-│       ├── API/               # Chatbot API for agent-based system
-│       ├── dataset/           # Dataset for training recommendation engine    
-│       ├── products/          # Product data (names, prices, descriptions, images)   
-│       ├── build_vector_database.ipynb             # Builds vector database for RAG model   
-│       ├── firebase_uploader.ipynb                 # Uploads products to Firebase    
-│       ├── recommendation_engine_training.ipynb    # Trains recommendation engine 
+### 3. 🛒 Order Taking Agent
+
+The Order Taking Agent manages the customer ordering process.
+
+- Accepts customer orders through natural language.
+- Captures product selections and preferences.
+- Maintains structured order information.
+- Guides customers through the ordering process.
+- Integrates with the Recommendation Agent.
+
+### 4. 🔍 Details Agent (RAG)
+
+The Details Agent uses Retrieval-Augmented Generation to provide relevant product information.
+
+- Retrieves information from the Pinecone vector database.
+- Answers menu-related questions.
+- Provides ingredients and allergen information.
+- Generates context-aware responses using the LLM.
+
+### 5. 🎯 Recommendation Agent
+
+The Recommendation Agent provides personalized product suggestions using Market Basket Analysis.
+
+- Analyzes customer purchasing patterns.
+- Identifies frequently purchased product combinations.
+- Recommends complementary products.
+- Supports product discovery and upselling.
+
+## ⚙️ System Workflow
+
+```mermaid
+flowchart TD
+    A[Customer Query] --> B[Guard Agent]
+    B --> C{Valid Query?}
+    C -->|No| D[Reject Query]
+    C -->|Yes| E[Classification Agent]
+    E --> F[Order Taking Agent]
+    E --> G[Details Agent]
+    E --> H[Recommendation Agent]
+    F --> H
+    G --> I[Pinecone Vector Database]
+    H --> J[Recommendation Engine]
+    F --> K[Chatbot Response]
+    I --> K
+    J --> K
+    K --> L[React Native Application]
+```
+
+1. The customer submits a query through the mobile application.
+2. The Guard Agent validates the incoming message.
+3. The Classification Agent identifies the customer's intent.
+4. The query is routed to the appropriate specialized agent.
+5. The selected agent processes the request.
+6. The chatbot generates a relevant response.
+7. The response is displayed in the mobile application.
+
+## 📱 Mobile Application
+
+![Coffee Shop Mobile Application](./images/mobile_app.png)
+
+The mobile application is developed using React Native and Expo, providing an interactive and user-friendly coffee shop experience.
+
+### Application Screens
+
+- **Landing Page:** Welcoming interface for customers.
+- **Home Page:** Displays products and coffee categories.
+- **Product Details Page:** Provides detailed product information.
+- **Cart Page:** Allows customers to manage their orders.
+- **Chatbot Page:** Enables real-time AI-powered conversations.
+
+### Chatbot Capabilities
+
+Customers can interact with the chatbot using natural language.
+
+Example queries:
+
+- "I would like to order a cappuccino."
+- "What ingredients are in a latte?"
+- "Do you have dairy-free products?"
+- "What goes well with an espresso?"
+- "Can you recommend something sweet?"
+
+## 📊 Recommendation Engine
+
+The recommendation engine uses Market Basket Analysis to identify relationships between products based on historical coffee shop transaction data.
+
+It helps the system understand customer purchasing patterns and recommend complementary products.
+
+### Benefits
+
+- Personalized product recommendations.
+- Improved customer experience.
+- Intelligent product suggestions.
+- Increased upselling opportunities.
+- Data-driven product discovery.
+
+## 🔍 Retrieval-Augmented Generation (RAG)
+
+The RAG system enables the chatbot to retrieve relevant coffee shop information before generating a response.
+
+### RAG Workflow
+
+1. Collect and prepare product information.
+2. Generate vector embeddings.
+3. Store embeddings in Pinecone.
+4. Retrieve relevant information based on customer queries.
+5. Provide retrieved context to the LLM.
+6. Generate context-aware responses.
+
+This approach helps improve response accuracy and reduce irrelevant AI-generated information.
+
+## 📂 Project Structure
+
+```text
+Coffee_shope/
+│
+└── coffee_shop_customer_service_chatbot/
+    │
+    ├── coffee_shop_app/
+    │   ├── app/
+    │   ├── app-example/
+    │   ├── assets/
+    │   ├── components/
+    │   ├── config/
+    │   ├── constants/
+    │   ├── hooks/
+    │   ├── scripts/
+    │   ├── services/
+    │   ├── types/
+    │   ├── app.json
+    │   ├── package.json
+    │   ├── package-lock.json
+    │   ├── tsconfig.json
+    │   └── README.md
+    │
+    ├── python_code/
+    │   ├── API/
+    │   ├── dataset/
+    │   ├── products/
+    │   ├── build_vector_database.ipynb
+    │   ├── firebase_uploader.ipynb
+    │   └── recommendation_engine_training.ipynb
+    │
+    ├── images/
+    ├── .gitignore
+    └── README.md
 ```
 
 ## 🚀 Getting Started
-Each folder has their own getting started section. So this way we can deploy the front end, backend and setup individually. 
 
-## 🔗 Refrence Links
-* [RunPod](https://rebrand.ly/Runpod-Abdullah): RunPod Official Site - Infrastructure for deploying and scaling machine learning models.
-* [Kaggle Dataset]([https://www.kaggle.com/datasets/ylchang/](https://www.kaggle.com/datasets/ylchang/coffee-shop-sample-data-1113)): Source of the dataset used for training the recommendation engine.
-* [Figma app design](https://www.figma.com/design/PKEMJtsntUgQcN5xAIelkx/Coffee-Shop-Mobile-App-Design-(Community)?node-id=421-1221&node-type=FRAME&t=bakGV2g59KQ7cPBi-0): - The design mockups for the coffee shop app, providing a visual guide for the user interface and experience.
-* [Hugging Face](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct): Hugging Face Models - Repository for Llama LLms, a state-of-the-art NLP model used in our chatbot.
-* [Pinecone](https://docs.pinecone.io/guides/get-started/quickstart): Pinecone Documentation - Documentation for the vector database used in the project.
-* [Firebase](https://firebase.google.com/docs): Firebase Documentation - Comprehensive guide for using Firebase to manage app data for the coffee shop app.
+### Prerequisites
+
+Make sure you have the following installed or configured:
+
+- Python
+- Node.js
+- npm
+- Git
+- Expo Go
+- RunPod account
+- Pinecone account
+- Firebase project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/lokesh2004-g/Coffee_shope.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Coffee_shope/coffee_shop_customer_service_chatbot
+```
+
+### 2. Frontend Setup
+
+Navigate to the React Native application:
+
+```bash
+cd coffee_shop_app
+```
+
+Install the required dependencies:
+
+```bash
+npm install
+```
+
+Start the Expo development server:
+
+```bash
+npx expo start
+```
+
+Scan the QR code using Expo Go or open the application using a compatible mobile emulator.
+
+### 3. Backend Setup
+
+Navigate to the Python backend directory:
+
+```bash
+cd ../python_code
+```
+
+Create a Python virtual environment:
+
+```bash
+python3 -m venv .venv
+```
+
+Activate the virtual environment on Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Follow the backend-specific documentation to install dependencies, configure the AI agents, and deploy the chatbot API.
+
+### 4. Configure External Services
+
+Configure the required services:
+
+- RunPod LLM endpoint
+- RunPod chatbot API endpoint
+- Pinecone vector database
+- Firebase database
+
+The application requires valid service credentials and API endpoints to function completely.
+
+### 5. RunPod Endpoint
+
+The OpenAI-compatible RunPod endpoint follows this format:
+
+```text
+https://api.runpod.ai/v2/YOUR_ENDPOINT_ID/openai/v1
+```
+
+Replace `YOUR_ENDPOINT_ID` with your actual RunPod endpoint ID.
+
+## 🔐 Security
+
+Never upload private credentials or API keys to GitHub.
+
+Keep sensitive configuration values in local environment variables or securely managed configuration files.
+
+Exclude sensitive and unnecessary files using `.gitignore`, including:
+
+```text
+.env
+.env.local
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.expo/
+```
+
+Review all project files and notebooks for hardcoded credentials before publishing.
+
+## 🎓 Learning Outcomes
+
+Through this tutorial-based project, I gained practical experience in:
+
+- Artificial Intelligence and Large Language Models.
+- Prompt Engineering techniques.
+- Retrieval-Augmented Generation.
+- Multi-Agent AI architecture.
+- Vector databases and embeddings.
+- Machine learning recommendation systems.
+- Market Basket Analysis.
+- API integration and cloud deployment.
+- Firebase database integration.
+- React Native mobile application development.
+- Git and GitHub version control.
+- End-to-end AI application development.
+
+## 🌐 Use Cases
+
+- AI-powered coffee shop customer service.
+- Smart restaurant ordering applications.
+- Conversational commerce.
+- Automated customer support.
+- Intelligent recommendation systems.
+- AI-powered retail applications.
+- RAG-based question answering systems.
+
+## 🔮 Future Enhancements
+
+- [ ] Voice-based coffee ordering.
+- [ ] Multilingual chatbot support.
+- [ ] Online payment integration.
+- [ ] Real-time order tracking.
+- [ ] Customer authentication.
+- [ ] Customer order history.
+- [ ] Admin dashboard.
+- [ ] Inventory management.
+- [ ] Customer loyalty and reward system.
+- [ ] Advanced personalized recommendations.
+
+## 📚 References and Resources
+
+- [RunPod](https://www.runpod.io/)
+- [RunPod Documentation](https://docs.runpod.io/)
+- [Llama 3.1 8B Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- [Pinecone Documentation](https://docs.pinecone.io/)
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [React Native Documentation](https://reactnative.dev/)
+- [Expo Documentation](https://docs.expo.dev/)
+- [Coffee Shop Transactions Dataset](https://www.kaggle.com/datasets/ylchang/coffee-shop-sample-data-1113)
+
+## 👨‍💻 Maintainer
+
+**Lokesh**
+
+- GitHub: [lokesh2004-g](https://github.com/lokesh2004-g)
+- Project Repository: [Coffee_shope](https://github.com/lokesh2004-g/Coffee_shope)
+
+## 🙏 Acknowledgements
+
+This project was developed as a hands-on learning project by following Abdullah Tarek's AI-powered Coffee Shop Customer Service Chatbot tutorial and using the accompanying source code.
+
+The project provided practical exposure to LLMs, RAG, Multi-Agent Systems, recommendation engines, cloud deployment, and mobile application development.
+
+- [YouTube Tutorial](https://www.youtube.com/watch?v=KyQKTJhSIak)
+- [Original GitHub Repository](https://github.com/abdullahtarek/coffee_shop_customer_service_chatbot)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
+
+**Combining Artificial Intelligence with a smarter coffee shop experience. ☕🚀**
